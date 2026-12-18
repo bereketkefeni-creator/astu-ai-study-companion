@@ -1,0 +1,154 @@
+/* ASTU AI Study Companion - custom styling.
+   Colours are chosen to work on both Streamlit light and dark themes:
+   surfaces use translucent greys, badges use solid backgrounds with white text. */
+
+:root {
+  --asc-indigo: #3949ab;
+  --asc-teal: #14b8a6;
+  --asc-border: rgba(127, 127, 127, 0.28);
+  --asc-surface: rgba(127, 127, 127, 0.07);
+  --asc-radius: 14px;
+}
+
+/* ---------- Layout ---------- */
+.block-container {
+  padding-top: 2.2rem;
+  padding-bottom: 3rem;
+  max-width: 1200px;
+}
+
+/* Breathing room above section headings (st.subheader) */
+.block-container h3 {
+  padding-top: 1.6rem;
+  padding-bottom: 0.6rem;
+}
+
+/* ---------- Sidebar brand ---------- */
+.asc-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0 0.9rem 0;
+}
+.asc-brand-mark {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--asc-indigo), var(--asc-teal));
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(57, 73, 171, 0.35);
+}
+.asc-brand-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+.asc-brand-sub {
+  font-size: 0.78rem;
+  opacity: 0.65;
+  margin-top: 0.1rem;
+}
+.asc-sidebar-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0.4rem 0 0.35rem 0;
+}
+
+/* ---------- Page header ---------- */
+.asc-page-header {
+  margin-bottom: 1.4rem;
+}
+.asc-page-header h1 {
+  font-size: 2rem;
+  font-weight: 750;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+.asc-page-header p {
+  margin: 0.35rem 0 0 0;
+  opacity: 0.72;
+  font-size: 1.02rem;
+}
+
+/* ---------- Cards ---------- */
+.asc-card {
+  background: var(--asc-surface);
+  border: 1px solid var(--asc-border);
+  border-top: 3px solid var(--asc-indigo);
+  border-radius: var(--asc-radius);
+  padding: 1rem 1.15rem 1.05rem 1.15rem;
+  height: 100%;
+  min-height: 11.5rem; /* keeps cards in one row visually even-sized */
+  box-sizing: border-box;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.asc-card:hover {
+  box-shadow: 0 6px 18px rgba(57, 73, 171, 0.18);
+  transform: translateY(-1px);
+}
+.asc-card-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 0.35rem;
+}
+.asc-card-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.asc-card-caption {
+  font-size: 0.85rem;
+  opacity: 0.72;
+  margin-top: 0.45rem;
+  line-height: 1.4;
+}
+.asc-card-badge {
+  margin-top: 0.7rem;
+}
+
+/* ---------- Badges ---------- */
+.asc-badge {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.asc-badge--ok { background: #0f766e; }
+.asc-badge--warn { background: #b45309; }
+.asc-badge--err { background: #b91c1c; }
+.asc-badge--muted { background: #64748b; }
+
+/* ---------- Empty state ---------- */
+.asc-empty {
+  border: 1.5px dashed var(--asc-border);
+  border-radius: var(--asc-radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--asc-surface);
+}
+.asc-empty-icon { font-size: 2rem; margin-bottom: 0.4rem; }
+.asc-empty-title { font-weight: 700; font-size: 1.1rem; }
+.asc-empty-message { opacity: 0.72; margin-top: 0.3rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  /* Top padding clears Streamlit's fixed header and the sidebar toggle button. */
+  .block-container { padding-top: 4rem; padding-left: 1rem; padding-right: 1rem; }
+  .asc-page-header h1 { font-size: 1.55rem; }
+  .asc-card { min-height: 0; margin-bottom: 0.9rem; }
+}

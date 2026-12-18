@@ -1,0 +1,13 @@
+# Defining both light and dark keeps Streamlit's automatic "follow the system" behaviour.
+
+[theme.light]
+primaryColor = "#3949AB"
+
+[theme.dark]
+primaryColor = "#8C9EFF"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
